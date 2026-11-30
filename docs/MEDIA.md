@@ -6,9 +6,9 @@ The title illustration is AI-generated. The videos use simplified diagrams and t
 
 ## Inside a Mixture-of-Experts model
 
-[![Animation of a Transformer block routing two tokens through different expert pairs](media/inside-an-moe-model.gif)](media/inside-an-moe-model.mp4)
+[![Animation of a Transformer block routing two tokens through different expert pairs](media/inside-an-moe-model.gif)](media/inside-an-moe-model.mp4?raw=true)
 
-[Watch MP4 · 28 s](media/inside-an-moe-model.mp4)
+[Download MP4 · 28 s](media/inside-an-moe-model.mp4?raw=true)
 
 1. A token representation passes through attention and then a routed feed-forward sublayer. The diagram omits normalization and residual connections.
 2. The router selects experts A and C for the first token. Their outputs are added with illustrative weights 0.70 and 0.30.
@@ -19,9 +19,9 @@ The four-expert example illustrates the same top-two routing idea used by [Mixtr
 
 ## From weight edit to benchmark
 
-[![Animation of compact expert weights, on-demand reconstruction, and a matched evaluation](media/from-weight-edit-to-benchmark.gif)](media/from-weight-edit-to-benchmark.mp4)
+[![Animation of compact expert weights, on-demand reconstruction, and a matched evaluation](media/from-weight-edit-to-benchmark.gif)](media/from-weight-edit-to-benchmark.mp4?raw=true)
 
-[Watch MP4 · 28 s](media/from-weight-edit-to-benchmark.mp4)
+[Download MP4 · 28 s](media/from-weight-edit-to-benchmark.mp4?raw=true)
 
 1. Select an expert matrix from an original checkpoint and record a baseline.
 2. In the toy example, the original 4 × 4 matrix factors exactly into a column and a row. At equal precision, storing these factors uses eight scalar values, compared with sixteen for the original matrix. Real expert matrices may need higher-rank approximations.

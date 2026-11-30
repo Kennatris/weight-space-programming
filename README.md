@@ -12,8 +12,8 @@ Can direct edits to model weights reduce inference memory while preserving what 
 
 | Inside a Mixture-of-Experts model | From weight edit to benchmark |
 | --- | --- |
-| [![Animated overview of a Transformer block routing different tokens to different expert pairs](docs/media/inside-an-moe-model.gif)](docs/media/inside-an-moe-model.mp4) | [![Animated overview of an expert weight matrix, its compact factors, and a matched benchmark](docs/media/from-weight-edit-to-benchmark.gif)](docs/media/from-weight-edit-to-benchmark.mp4) |
-| Follow two tokens through a routed Transformer block and see which experts compute and which weights stay in memory. [Watch MP4 · 28 s](docs/media/inside-an-moe-model.mp4) | See how a toy expert matrix can be stored in a compact form, reconstructed when selected, and evaluated against the original. [Watch MP4 · 28 s](docs/media/from-weight-edit-to-benchmark.mp4) |
+| [![Animated overview of a Transformer block routing different tokens to different expert pairs](docs/media/inside-an-moe-model.gif)](docs/media/inside-an-moe-model.mp4?raw=true) | [![Animated overview of an expert weight matrix, its compact factors, and a matched benchmark](docs/media/from-weight-edit-to-benchmark.gif)](docs/media/from-weight-edit-to-benchmark.mp4?raw=true) |
+| Follow two tokens through a routed Transformer block and see which experts compute and which weights stay in memory. [Download MP4 · 28 s](docs/media/inside-an-moe-model.mp4?raw=true) | See how a toy expert matrix can be stored in a compact form, reconstructed when selected, and evaluated against the original. [Download MP4 · 28 s](docs/media/from-weight-edit-to-benchmark.mp4?raw=true) |
 
 The videos illustrate the architecture and planned experiments with a toy model. Benchmark results are pending. [Transcripts and short clips](docs/MEDIA.md)
 
