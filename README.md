@@ -8,14 +8,14 @@ Can direct edits to model weights reduce inference memory while preserving what 
 
 [Research plan](docs/RESEARCH.md) · [Media gallery](docs/MEDIA.md) · [Related research](docs/RESEARCH.md#related-research) · [Download ZIP](https://github.com/Kennatris/weight-space-programming/archive/refs/heads/main.zip)
 
-## A look at the research
+## See the model and the experiment
 
-| How expert routing works | How an edit would be tested |
+| Inside a Mixture-of-Experts model | From weight edit to benchmark |
 | --- | --- |
-| [![Animated explainer showing a token routed to selected experts](docs/media/expert-routing.gif)](docs/media/expert-routing.mp4) | [![Animated explainer showing a baseline and an edited checkpoint evaluated side by side](docs/media/evaluating-weight-edits.gif)](docs/media/evaluating-weight-edits.mp4) |
-| The router selects a subset of experts for each token. Their outputs are combined for the next layer. [MP4](docs/media/expert-routing.mp4) | Apply a weight edit, then run the same evaluation on the original and edited checkpoints. [MP4](docs/media/evaluating-weight-edits.mp4) |
+| [![Animated overview of a Transformer block routing different tokens to different expert pairs](docs/media/inside-an-moe-model.gif)](docs/media/inside-an-moe-model.mp4?raw=true) | [![Animated overview of an expert weight matrix, its compact factors, and a matched benchmark](docs/media/from-weight-edit-to-benchmark.gif)](docs/media/from-weight-edit-to-benchmark.mp4?raw=true) |
+| Follow two tokens through a routed Transformer block and see which experts compute and which weights stay in memory. [Download MP4 · 28 s](docs/media/inside-an-moe-model.mp4?raw=true) | See how a toy expert matrix can be stored in a compact form, reconstructed when selected, and evaluated against the original. [Download MP4 · 28 s](docs/media/from-weight-edit-to-benchmark.mp4?raw=true) |
 
-The clips use illustrative examples. The repository currently contains the research plan and documentation. Experiments and benchmark results are pending.
+The videos illustrate the architecture and planned experiments with a toy model. Benchmark results are pending. [Transcripts and short clips](docs/MEDIA.md)
 
 ## What we want to find out
 
