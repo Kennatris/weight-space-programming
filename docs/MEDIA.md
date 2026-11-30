@@ -1,12 +1,12 @@
 # Media gallery
 
-[Project overview](../README.md) · [Research plan](RESEARCH.md)
+[Project overview](../README.md) · [Research plan](https://github.com/Kennatris/weight-space-programming/wiki/Research-Plan)
 
-The title illustration is AI-generated. The videos use simplified diagrams and toy values to explain the architecture and planned research. All clips are silent and include on-screen text.
+The title illustration is AI-generated. The videos use simplified diagrams and toy values to explain the architecture and planned research. All clips are silent and include on-screen text. Click an animation to open it at full size.
 
 ## Inside a Mixture-of-Experts model
 
-[![Animation of a Transformer block routing two tokens through different expert pairs](media/inside-an-moe-model.gif)](media/inside-an-moe-model.mp4?raw=true)
+[<img src="media/inside-an-moe-model.gif" width="560" alt="Animation of a Transformer block routing two tokens through different expert pairs">](media/inside-an-moe-model.gif?raw=true)
 
 [Download MP4 · 28 s](media/inside-an-moe-model.mp4?raw=true)
 
@@ -19,7 +19,7 @@ The four-expert example illustrates the same top-two routing idea used by [Mixtr
 
 ## From weight edit to benchmark
 
-[![Animation of compact expert weights, on-demand reconstruction, and a matched evaluation](media/from-weight-edit-to-benchmark.gif)](media/from-weight-edit-to-benchmark.mp4?raw=true)
+[<img src="media/from-weight-edit-to-benchmark.gif" width="560" alt="Animation of compact expert weights, on-demand reconstruction, and a matched evaluation">](media/from-weight-edit-to-benchmark.gif?raw=true)
 
 [Download MP4 · 28 s](media/from-weight-edit-to-benchmark.mp4?raw=true)
 
@@ -32,9 +32,9 @@ The four-expert example illustrates the same top-two routing idea used by [Mixtr
 
 ### Expert routing
 
-[![Animation showing the flow from an input token through a router and two selected experts to the combined output](media/expert-routing.gif)](media/expert-routing.mp4)
+[<img src="media/expert-routing.gif" width="560" alt="Animation showing the flow from an input token through a router and two selected experts to the combined output">](media/expert-routing.gif?raw=true)
 
-[Open MP4](media/expert-routing.mp4)
+[Download MP4 · 9.6 s](media/expert-routing.mp4?raw=true)
 
 1. A token representation enters the routing layer.
 2. In this example, the router selects experts A and C out of four candidates.
@@ -42,9 +42,9 @@ The four-expert example illustrates the same top-two routing idea used by [Mixtr
 
 ### Evaluating weight edits
 
-[![Animation showing an expert weight edit followed by a matched evaluation](media/evaluating-weight-edits.gif)](media/evaluating-weight-edits.mp4)
+[<img src="media/evaluating-weight-edits.gif" width="560" alt="Animation showing an expert weight edit followed by a matched evaluation">](media/evaluating-weight-edits.gif?raw=true)
 
-[Open MP4](media/evaluating-weight-edits.mp4)
+[Download MP4 · 9.6 s](media/evaluating-weight-edits.mp4?raw=true)
 
 1. Record a baseline using the original checkpoint.
 2. Make a candidate edit directly to expert weights.

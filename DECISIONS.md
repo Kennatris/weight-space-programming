@@ -20,4 +20,4 @@ status: foundations
 | WSP-D04 | Open | Select the checkpoint, artifact revisions, tasks, hardware and quality threshold before using the evaluation results. |
 | WSP-D05 | Open | Select a method for measuring peak memory and determine repeat counts in the pilot. Record warm-up, caches and timing boundaries. |
 
-Record the date, rationale, affected scope and evidence when a choice changes. [Experiment workflow](docs/MLOps.md)
+Record the date, rationale, affected scope and evidence when a choice changes. [Experiment workflow](https://github.com/Kennatris/weight-space-programming/wiki/Research-Workflow)
