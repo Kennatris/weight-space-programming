@@ -1,188 +1,45 @@
 # Weight-Space Programming
 
-**Exploring the potential and limitations of Weight-Space Programming in Mixture-of-Experts architectures.**
+**Open research · Mixture-of-Experts models · Apache 2.0**
 
-![Status](https://img.shields.io/badge/Status-Early%20Research-orange)
-![Research](https://img.shields.io/badge/Focus-AI%20Research-blue)
-![License](https://img.shields.io/badge/License-Apache%202.0-green)
+Can direct edits to model weights reduce inference memory while preserving what the model can do? This project explores that question through expert analysis, compression, merging, and reconstruction.
 
-## Overview
+![Concept illustration of a weight matrix connected to modular experts](docs/media/weight-space-hero.jpg)
 
-Weight-Space Programming (WSP) represents an emerging paradigm in artificial intelligence research that treats neural network parameters as directly programmable structures rather than exclusively as the result of gradient-based optimization.
+[Research plan](docs/RESEARCH.md) · [Media gallery](docs/MEDIA.md) · [Related research](docs/RESEARCH.md#related-research) · [Download ZIP](https://github.com/Kennatris/weight-space-programming/archive/refs/heads/main.zip)
 
-This project investigates the application of Weight-Space Programming to **Mixture-of-Experts (MoE)** architectures, with a particular focus on memory efficiency, parameter optimization, expert manipulation, and the preservation of model capabilities.
+## A look at the research
 
-Our goal is to investigate whether direct manipulation of model weights can reduce the number of parameters required to remain in memory during inference without significantly compromising model quality.
+| How expert routing works | How an edit would be tested |
+| --- | --- |
+| [![Animated explainer showing a token routed to selected experts](docs/media/expert-routing.gif)](docs/media/expert-routing.mp4) | [![Animated explainer showing a baseline and an edited checkpoint evaluated side by side](docs/media/evaluating-weight-edits.gif)](docs/media/evaluating-weight-edits.mp4) |
+| The router selects a subset of experts for each token. Their outputs are combined for the next layer. [MP4](docs/media/expert-routing.mp4) | Apply a weight edit, then run the same evaluation on the original and edited checkpoints. [MP4](docs/media/evaluating-weight-edits.mp4) |
 
-Beyond optimization, this project aims to systematically explore the capabilities, limitations, and fundamental boundaries of Weight-Space Programming.
+The clips use illustrative examples. The repository currently contains the research plan and documentation. Experiments and benchmark results are pending.
 
-## Research Objectives
+## What we want to find out
 
-- **Parameter Efficiency** — Reduce the number of parameters required to achieve comparable model performance.
-- **Memory Optimization** — Minimize RAM and VRAM requirements during inference.
-- **Expert Optimization** — Investigate expert merging, decomposition, redundancy, specialization, and reconstruction.
-- **Weight-Space Manipulation** — Explore direct inspection, modification, and generation of neural network weights.
-- **Dynamic Expert Management** — Investigate selective expert loading, reconstruction, and memory residency.
-- **Knowledge Preservation** — Evaluate whether model capabilities can be preserved following structural or numerical modifications.
-- **Gradient-Free Optimization** — Investigate alternatives to conventional training and fine-tuning.
-- **Scalability** — Determine whether WSP techniques remain effective across increasingly complex model architectures.
-- **Boundary Exploration** — Identify fundamental mathematical, architectural, and computational limitations.
+- **Expert structure.** Can we identify overlapping experts in weight space, merge them, or reconstruct them from a smaller representation?
+- **Inference memory.** How much RAM and VRAM could selective loading or reconstruction save? What would it cost in latency and throughput?
+- **Model capabilities.** Which capabilities survive direct weight edits without retraining? How do the outcomes vary by task, model family, and scale?
+- **Practical limits.** Where do gradient-free edits break down, and how do they compare with quantization, pruning, low-rank decomposition, offloading, and distillation?
 
-## Core Research Questions
+## How we plan to measure it
 
-- Can redundant MoE experts be identified and consolidated directly in weight space?
-- Can expert weights be reconstructed from more compact representations?
-- Can expert specialization be modified without conventional retraining?
-- Can Weight-Space Programming reduce the memory requirements of MoE inference?
-- How much model knowledge can be preserved after substantial parameter reductions?
-- How does WSP compare against established model compression and optimization techniques?
-- At what scale and architectural complexity do current WSP approaches become ineffective?
-- Can findings be generalized across different model families and architectures?
+| Area | Measures |
+| --- | --- |
+| Weights and memory | Total, active, and resident parameters, peak RAM and VRAM, and checkpoint size |
+| Inference | Tokens per second, time to first token, and expert utilization |
+| Model quality | Perplexity, task benchmark scores, and expert reconstruction error |
 
-## Research Areas
-
-| Research Area | Focus |
-|---|---|
-| Weight-Space Analysis | Parameter distributions, similarities, and redundancy |
-| Expert Compression | Parameter and memory reduction |
-| Expert Reconstruction | Reconstruction from compact representations |
-| Expert Merging | Consolidation of overlapping expert capabilities |
-| Expert Routing | Routing behavior and utilization |
-| Dynamic Inference | Selective loading and memory management |
-| Model Interpretability | Understanding functionality encoded in weights |
-| Model Editing | Direct modification of learned capabilities |
-| Mathematical Foundations | Theoretical properties and limitations |
-| Benchmarking | Reproducible performance and efficiency evaluation |
-
-## Evaluation Metrics
-
-All proposed optimization techniques should be evaluated against reproducible baselines.
-
-| Metric | Measurement |
-|---|---|
-| Total Parameters | Total number of model parameters |
-| Active Parameters | Parameters involved in individual forward passes |
-| Resident Parameters | Parameters required to remain in memory |
-| Peak RAM Usage | Maximum system memory consumption |
-| Peak VRAM Usage | Maximum accelerator memory consumption |
-| Model Footprint | Stored model size |
-| Throughput | Tokens generated per second |
-| Time to First Token | Initial inference latency |
-| Perplexity | Language modeling performance |
-| Benchmark Performance | Task-specific model capabilities |
-| Expert Utilization | Distribution of expert activation |
-| Reconstruction Error | Deviation introduced by weight reconstruction |
-
-Optimization results must be evaluated in terms of both efficiency and capability preservation.
-
-## Methodology
-
-The project follows an evidence-driven and reproducible research approach.
-
-- Establish reproducible baseline measurements.
-- Define explicit research hypotheses.
-- Isolate individual experimental variables.
-- Compare results against established optimization techniques.
-- Document experimental configurations and architectural decisions.
-- Conduct regression tests and ablation studies.
-- Publish successful and unsuccessful experiments.
-- Distinguish empirical evidence from theoretical assumptions.
-
-Conventional quantization, pruning, low-rank decomposition, expert offloading, and distillation may serve as comparative baselines or complementary techniques.
-
-## Research Roadmap
-
-### Phase 1 — Foundations
-
-- [ ] Conduct a literature review.
-- [ ] Reproduce existing Weight-Space Programming experiments.
-- [ ] Establish mathematical and theoretical foundations.
-- [ ] Select suitable reference models.
-- [ ] Establish reproducible benchmarking infrastructure.
-
-### Phase 2 — Mixture-of-Experts Analysis
-
-- [ ] Analyze expert weight distributions.
-- [ ] Identify similarities and redundancies between experts.
-- [ ] Evaluate expert specialization and routing behavior.
-- [ ] Investigate model memory requirements.
-
-### Phase 3 — Weight-Space Optimization
-
-- [ ] Develop direct weight manipulation techniques.
-- [ ] Investigate expert merging and compression.
-- [ ] Evaluate expert reconstruction techniques.
-- [ ] Investigate gradient-free structural modifications.
-
-### Phase 4 — Memory-Efficient Inference
-
-- [ ] Investigate dynamic expert reconstruction.
-- [ ] Reduce resident parameter requirements.
-- [ ] Evaluate RAM and VRAM consumption.
-- [ ] Analyze computational and memory trade-offs.
-
-### Phase 5 — Boundary Exploration
-
-- [ ] Identify scalability limitations.
-- [ ] Evaluate generalization across model architectures.
-- [ ] Investigate mathematical and computational constraints.
-- [ ] Document failure modes and unsuccessful approaches.
-- [ ] Publish reproducible research findings.
-
-## Research Principles
-
-- Scientific integrity
-- Evidence-driven development
-- Reproducibility
-- Transparency
-- Open collaboration
-- Critical evaluation
-- Responsible AI research
-
-Negative results are considered equally valuable when they contribute to understanding the limitations of Weight-Space Programming.
-
-## Related Research
-
-- [Sparks of Weight-Space Programming](https://rikiyat.github.io/blog/weight-space-programming/)
-- [Exploring Weight-Space Programming: Capabilities, Generalization, and Limitations](https://arxiv.org/abs/2611.09382)
-- [WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming](https://arxiv.org/abs/2611.25476)
+Each experiment starts with a reproducible baseline and a specific hypothesis. We plan to isolate the change, document the configuration, check for regressions, and publish negative results alongside successful ones. [Methodology and roadmap](docs/RESEARCH.md#methodology)
 
 ## Contributing
 
-Contributions from developers, researchers, students, and anyone interested in neural network architectures and optimization are welcome.
+Literature reviews, reproductions, model analyses, benchmarks, and documentation are welcome. Open an [issue](https://github.com/Kennatris/weight-space-programming/issues/new) to discuss a new research direction or a substantial architectural change before opening a pull request.
 
-Potential contributions include:
-
-- Mathematical and theoretical research
-- Experimental implementations
-- Model architecture analysis
-- Benchmarking and performance evaluation
-- Literature reviews
-- Documentation
-- Reproduction of existing research
-
-Please open an issue before introducing significant architectural changes or new research directions.
-
-## Project Status
-
-This project is currently in its early research and conceptual development phase.
-
-Proposed techniques and research objectives represent hypotheses rather than established results. No improvements in model efficiency or performance are claimed until independently measurable results are available.
+Our community principle is **Don't be a dick.** Share what you learn, credit contributors, and challenge ideas respectfully.
 
 ## License
 
-This project's original source code is licensed under the Apache License 2.0.
-
-Third-party models, weights, datasets, and dependencies remain subject to their respective licenses.
-
-## Community Philosophy
-
-**Don't be a dick.**
-
-Share knowledge, acknowledge contributions, challenge ideas rather than individuals, respect scientific integrity, and contribute constructively.
-
-Research should advance our collective understanding rather than individual egos.
-
----
-
-*Exploring neural networks not only as trained systems, but as programmable structures.*
+The project's original work is available under the [Apache License 2.0](LICENSE). Third-party models, weights, datasets, and dependencies retain their respective licenses.
