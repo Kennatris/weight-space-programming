@@ -1,0 +1,25 @@
+name: Assign unowned issues
+
+on:
+  issues:
+    types: [opened, reopened, unassigned]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    if: github.event.issue.state == 'open' && github.event.issue.assignees[0] == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Assign open issues that still have no assignee
+        run: |
+          issue="repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER"
+          unassigned="$(gh api "$issue" --jq '.state == "open" and (.assignees | length == 0)')"
+          if [[ "$unassigned" == "true" ]]; then
+            gh api --method POST "$issue/assignees" -f 'assignees[]=Kennatris' --silent
+          fi
