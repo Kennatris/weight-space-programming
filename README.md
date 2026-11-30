@@ -6,7 +6,7 @@ Can direct edits to model weights reduce inference memory while preserving what 
 
 ![Concept illustration of a weight matrix connected to modular experts](docs/media/weight-space-hero.jpg)
 
-[Research plan](docs/RESEARCH.md) · [Media gallery](docs/MEDIA.md) · [Related research](docs/RESEARCH.md#related-research) · [Download ZIP](https://github.com/Kennatris/weight-space-programming/archive/refs/heads/main.zip)
+[Project overview](PROJECT.md) · [Technical docs](docs/README.md) · [Media gallery](docs/MEDIA.md) · [Project index](Index.md) · [Download ZIP](https://github.com/Kennatris/weight-space-programming/archive/refs/heads/main.zip)
 
 ## See the model and the experiment
 
@@ -34,9 +34,13 @@ The videos illustrate the architecture and planned experiments with a toy model.
 
 Each experiment starts with a reproducible baseline and a specific hypothesis. We plan to isolate the change, document the configuration, check for regressions, and publish negative results alongside successful ones. [Methodology and roadmap](docs/RESEARCH.md#methodology)
 
+## Project status
+
+The first milestone is selecting a checkpoint and a specific expert tensor. Follow progress on the [research board](Todo/Kanban.md), or read the [experiment workflow](docs/MLOps.md) and [decision log](DECISIONS.md).
+
 ## Contributing
 
-Literature reviews, reproductions, model analyses, benchmarks, and documentation are welcome. Open an [issue](https://github.com/Kennatris/weight-space-programming/issues/new) to discuss a new research direction or a substantial architectural change before opening a pull request.
+Literature reviews, reproductions, model analyses, benchmarks, and documentation are welcome. Open an [issue](https://github.com/Kennatris/weight-space-programming/issues/new) to discuss a new research direction or a substantial architectural change before opening a pull request. [Contribution guide](CONTRIBUTING.md)
 
 Our community principle is **Don't be a dick.** Share what you learn, credit contributors, and challenge ideas respectfully.
 
