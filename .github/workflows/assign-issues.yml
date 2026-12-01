@@ -9,7 +9,12 @@ permissions:
 
 jobs:
   assign:
-    if: github.event.issue.state == 'open' && github.event.issue.assignees[0] == null
+    # Kennatris can opt the onboarding issue out of automatic assignment.
+    if: >-
+      github.event.issue.state == 'open' &&
+      github.event.issue.assignees[0] == null &&
+      !(github.event.issue.user.login == 'Kennatris' &&
+        contains(github.event.issue.body, '<!-- keep-onboarding-issue-unassigned -->'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     env:
